@@ -1,163 +1,178 @@
-# 💊 MediTrack
+<div align="center">
 
-> A simple Android medicine reminder app that helps you take the right dose at the right time.
+<img src="docs/assets/banner.svg" alt="MediTrack" width="100%"/>
 
-![Platform](https://img.shields.io/badge/platform-Android%2010%2B-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
-![Room](https://img.shields.io/badge/Database-Room-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+<br/>
 
-Final project for **CS 312 – Mobile Computing**, Computer Science Department (1st Semester, AY 2026–2027).
+**A pocket-sized medicine reminder that works offline, nags politely, and never forgets.**
 
----
+<br/>
 
-## 📖 Table of Contents
-- [About](#-about)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Running the App](#-running-the-app)
-- [Troubleshooting](#-troubleshooting)
-- [Roadmap](#-roadmap)
-- [Team](#-team)
-- [Contributing](#-contributing)
-- [License](#-license)
+![Android](https://img.shields.io/badge/Android-10%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Compose](https://img.shields.io/badge/Jetpack_Compose-Material_3-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
+![Room](https://img.shields.io/badge/Room-SQLite-0B6BCB?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-26C6DA?style=for-the-badge)
+
+[Features](#-features) ·
+[How it works](#-how-it-works) ·
+[Quick start](#-quick-start) ·
+[Structure](#-project-structure) ·
+[Roadmap](#-roadmap) ·
+[Team](#-the-team)
+
+</div>
 
 ---
 
-## 📌 About
-Many people forget to take their medicine on time. **MediTrack** lets users save their
-medicines, set a daily reminder time, and receive a notification when it is time to
-take a dose. All data is stored locally on the device, so no account or internet
-connection is needed.
+## 💡 Why MediTrack?
+
+Missing a dose is easy. Remembering five of them at five different times is harder.
+MediTrack keeps your medicines in one place and taps you on the shoulder at the right moment.
+
+> 🔒 **Private by design:** no account, no internet, no tracking. Everything lives on your phone.
+
+<table>
+<tr>
+<td width="33%" align="center"><h3>⏰</h3><b>Daily reminders</b><br/>Set a time once, get notified every day.</td>
+<td width="33%" align="center"><h3>📴</h3><b>Works offline</b><br/>Stored locally with Room (SQLite).</td>
+<td width="33%" align="center"><h3>🌗</h3><b>Light &amp; dark</b><br/>Material 3 design that follows your phone.</td>
+</tr>
+</table>
 
 ## ✨ Features
-- ➕ Add a medicine with name, dosage, notes and reminder time
-- ⏰ Daily notification reminders
-- 📋 View all medicines sorted by time
-- 🗑️ Delete medicines (and cancel their reminders)
-- 💾 Offline local storage using Room (SQLite)
-- 🌗 Light and dark theme (Material 3)
 
-## 📱 Screenshots
-| Medicine List | Add Medicine | Notification |
+| | Feature | Status |
 |---|---|---|
-| _coming soon_ | _coming soon_ | _coming soon_ |
+| ➕ | Add a medicine with name, dosage, notes and time | ✅ Done |
+| 📋 | List sorted by reminder time | ✅ Done |
+| 🔔 | Daily notification reminder | ✅ Done |
+| 🗑️ | Delete a medicine and cancel its reminder | ✅ Done |
+| 🔁 | Reschedule reminders after reboot | 🛠 Planned |
+| ✏️ | Edit existing medicines | 🛠 Planned |
+| 🆘 | Emergency contacts | 🌟 Stretch goal |
 
-> Put your images in `docs/screenshots/` and link them here, e.g.
-> `![List](docs/screenshots/list.png)`
+## 🧠 How it works
 
-## 🛠 Tech Stack
-| Area | Technology |
+```mermaid
+flowchart LR
+    UI["🖼 Compose UI"] --> VM["🧩 MedicineViewModel"]
+    VM --> REPO["📦 Repository"]
+    REPO --> DB[("💾 Room DB")]
+    VM --> SCH["⏱ ReminderScheduler"]
+    SCH --> AL["⏰ AlarmManager"]
+    AL --> RCV["📡 ReminderReceiver"]
+    RCV --> NTF["🔔 Notification"]
+```
+
+1. You save a medicine → it goes into Room.
+2. A daily alarm is scheduled for that time.
+3. When the alarm fires, a receiver posts a notification: *"Time to take Paracetamol"*.
+
+## 🚀 Quick start
+
+**You need:** Android Studio (latest stable) · **JDK 17 or 21** · Android SDK Platform 35
+
+```bash
+git clone https://github.com/LncBnvj/MediTrack.git
+```
+
+1. In Android Studio choose **File → Open**.
+2. Pick the folder that **directly contains** `settings.gradle.kts`.
+3. Click **Trust Project** and wait for Gradle sync.
+4. Press **Run ▶** on an emulator (API 29+) or your phone.
+
+<details>
+<summary><b>📱 Run on a real phone</b></summary>
+
+1. `Settings → About phone` → tap **Build number** 7 times.
+2. Enable `Developer options → USB debugging`.
+3. Plug in via USB and accept the prompt.
+4. Select your phone in the device dropdown and press **Run ▶**.
+
+On Android 13+, allow the notification permission or reminders will not show.
+</details>
+
+<details>
+<summary><b>🧯 Something broke?</b></summary>
+
+| Problem | Fix |
 |---|---|
-| Language | Kotlin |
-| UI | Jetpack Compose, Material 3 |
-| Local database | Room (SQLite) with KSP |
-| Reminders | AlarmManager + Android Notification Manager |
-| Architecture | MVVM (data / viewmodel / ui layers) |
-| Min SDK / Target SDK | 29 (Android 10) / 35 |
-| Build tool | Gradle (Kotlin DSL) with version catalog |
+| No "Gradle JDK" option in Settings | Folder not opened as a Gradle project. Reopen the one with `settings.gradle.kts` |
+| `Unsupported class file major version` | Wrong JDK. Use 17 or 21, not 24+ |
+| `Unknown attribute android:...` in manifest | Gradle sync has not succeeded. Check the **Build** tab |
+| `SDK location not found` | Install the Android SDK or add `sdk.dir` to `local.properties` |
+| No notification | Enable notifications for MediTrack in phone settings |
 
-## 🗂 Project Structure
+More in [`docs/SETUP.md`](docs/SETUP.md).
+</details>
+
+## 🗂 Project structure
+
 ```
 MediTrack/
-├── app/
-│   └── src/main/
-│       ├── java/com/meditrack/
-│       │   ├── data/             # Room entity, DAO, database, repository
-│       │   ├── notifications/    # Notification channel, scheduler, receiver
-│       │   ├── viewmodel/        # MedicineViewModel
-│       │   ├── ui/
-│       │   │   ├── screens/      # MedicineListScreen, AddMedicineScreen
-│       │   │   ├── theme/        # Material 3 theme
-│       │   │   └── MediTrackRoot.kt
-│       │   ├── MainActivity.kt
-│       │   └── MeditrackApp.kt
-│       ├── res/                  # strings, colors, themes, launcher icon
-│       └── AndroidManifest.xml
-├── gradle/
-│   ├── libs.versions.toml        # dependency versions
-│   └── wrapper/
-├── docs/                         # setup notes, screenshots
-├── build.gradle.kts
-├── settings.gradle.kts
-├── gradle.properties
+├── app/src/main/
+│   ├── java/com/meditrack/
+│   │   ├── data/            💾 entity · DAO · database · repository
+│   │   ├── notifications/   🔔 channel · scheduler · receiver
+│   │   ├── viewmodel/       🧩 MedicineViewModel
+│   │   ├── ui/              🖼 screens · theme · root
+│   │   ├── MainActivity.kt
+│   │   └── MeditrackApp.kt
+│   ├── res/
+│   └── AndroidManifest.xml
+├── gradle/                  📚 version catalog + wrapper
+├── docs/                    📝 setup notes · banner
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
 
-## 🚀 Getting Started
+## 🛠 Built with
 
-### Requirements
-- [Android Studio](https://developer.android.com/studio) (latest stable)
-- **JDK 17 or 21** (Android Studio's bundled JBR works)
-- Android SDK Platform **35**
-- An emulator (API 29+) or an Android phone with USB debugging
-
-### Installation
-```bash
-git clone https://github.com/LncBnvj/MediTrack.git
-cd MediTrack
-```
-1. Open Android Studio → **File → Open**.
-2. Select the folder that **directly contains** `settings.gradle.kts`.
-3. Click **Trust Project** and wait for Gradle sync to finish.
-4. Set **Settings → Build Tools → Gradle → Gradle JDK** to JDK 17 or 21 if asked.
-
-## ▶️ Running the App
-
-**Emulator**
-1. `Tools → Device Manager → Create Device` (any phone, API 29+).
-2. Select it in the device dropdown and press **Run ▶**.
-
-**Physical phone**
-1. On the phone: `Settings → About phone`, tap **Build number** 7 times.
-2. Turn on `Developer options → USB debugging`.
-3. Connect by USB and accept the debugging prompt.
-4. Select your phone in the device dropdown and press **Run ▶**.
-
-> On Android 13+, allow the **notification permission** when the app asks, or
-> reminders will not appear.
-
-## 🧯 Troubleshooting
-| Problem | Fix |
+| | |
 |---|---|
-| Gradle JDK option is missing | The folder was not opened as a Gradle project. Reopen the folder containing `settings.gradle.kts` |
-| `Unsupported class file major version` | Wrong JDK. Use JDK 17 or 21, not 24+ |
-| `SDK location not found` | Install the Android SDK, or create `local.properties` with `sdk.dir=...` |
-| `Unknown attribute android:...` in the manifest | Gradle sync has not succeeded yet. Check the **Build** tab for the first red error |
-| No reminder notification | Enable notifications for MediTrack in phone settings |
-
-More details in [`docs/SETUP.md`](docs/SETUP.md).
+| **Language** | Kotlin 2.0 |
+| **UI** | Jetpack Compose · Material 3 |
+| **Database** | Room + KSP |
+| **Reminders** | AlarmManager · NotificationCompat |
+| **Architecture** | MVVM |
+| **Build** | Gradle 8.9 (Kotlin DSL) · AGP 8.5 |
+| **SDK** | min 29 · target 35 |
 
 ## 🗺 Roadmap
-- [x] Add and delete medicines
-- [x] Daily reminder notifications
-- [ ] Re-schedule reminders after device reboot
-- [ ] Edit existing medicines
-- [ ] Mark a dose as taken / history
-- [ ] Emergency contacts _(stretch goal)_
 
-## 👥 Team
-**Group 12 – CS 312 / CS 3104**
+- [x] Add / delete medicines
+- [x] Daily reminders
+- [ ] Reschedule after reboot
+- [ ] Edit medicines
+- [ ] "Taken" history
+- [ ] Emergency contacts
 
-| Name | Role |
-|---|---|
-| Lance T. Buenviaje | Project Lead |
-| Frances Iroll Fabellar | GUI Designer |
-| John Christian De Castro | Backend Developer |
+## 👥 The team
+
+**Group 12 · CS 312 Mobile Computing · CS 3104**
+
+| | Name | Role |
+|---|---|---|
+| 🧭 | **Lance T. Buenviaje** | Project Lead |
+| 🎨 | **Frances Iroll Fabellar** | GUI Designer |
+| ⚙️ | **John Christian De Castro** | Backend Developer |
 
 ## 🤝 Contributing
-1. Create a branch: `git checkout -b feature/your-feature`
-2. Commit your changes: `git commit -m "Add your feature"`
-3. Push the branch: `git push origin feature/your-feature`
-4. Open a Pull Request into `main`
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full guidelines.
+Branch → commit → pull request into `main`. Details in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## 📄 License
-Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
+## ⚠️ Disclaimer
+
+MediTrack is a school project and is not a substitute for professional medical advice.
+
+---
+
+<div align="center">
+
+Made with ☕ and Kotlin by **Group 12**
+
+<sub>Licensed under the [MIT License](LICENSE)</sub>
+
+</div>
