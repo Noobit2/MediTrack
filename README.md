@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="MediTrack" width="100%"/>
+# 𝓜𝓮𝓭𝓲𝓣𝓻𝓪𝓬𝓴
 
-<br/>
+<sub>──────────&nbsp;&nbsp;M E D I C I N E &nbsp; R E M I N D E R&nbsp;&nbsp;──────────</sub>
 
-**An offline Android medicine reminder built with Kotlin and Jetpack Compose.**
+*Never miss a dose. The right medicine, at the right time.*
 
 <br/>
 
@@ -139,7 +139,7 @@ MediTrack/
 │   ├── res/
 │   └── AndroidManifest.xml
 ├── gradle/                  Version catalog and wrapper configuration
-├── docs/                    Setup notes and assets
+├── docs/                    Setup notes
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
