@@ -16,6 +16,7 @@ import com.meditrack.app.util.TimeUtils
 
 object NotificationHelper {
     const val CHANNEL_ID = "dose_reminders"
+    const val SMS_CHANNEL_ID = "sms_alerts"
 
     fun createChannels(context: Context) {
         val channel = NotificationChannel(
@@ -24,7 +25,13 @@ object NotificationHelper {
             description = "Reminders to take your medicine"
             enableVibration(true)
         }
-        context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        val nm = context.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(channel)
+        nm.createNotificationChannel(
+            NotificationChannel(
+                SMS_CHANNEL_ID, "SMS alerts", NotificationManager.IMPORTANCE_HIGH
+            ).apply { description = "Tells you when an emergency SMS could not be sent" }
+        )
     }
 
     private fun openAppIntent(context: Context): PendingIntent =
@@ -86,6 +93,27 @@ object NotificationHelper {
             .setAutoCancel(true)
             .build()
         nm.notify(log.id.toInt(), notification)
+    }
+
+    @SuppressLint("MissingPermission")
+    fun showSmsFailed(context: Context, name: String, phone: String, reason: String) {
+        val nm = NotificationManagerCompat.from(context)
+        if (!nm.areNotificationsEnabled()) return
+
+        val who = name.ifBlank { phone }
+        val body = "SMS to $who ($phone) was not sent: $reason."
+        val notification = NotificationCompat.Builder(context, SMS_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_pill)
+            .setContentTitle("SMS failed")
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_ERROR)
+            .setContentIntent(openAppIntent(context))
+            .setAutoCancel(true)
+            .build()
+        // Same id per number, so a multi-part failure shows one notification.
+        nm.notify(("sms" + phone).hashCode(), notification)
     }
 
     fun cancel(context: Context, logId: Long) {

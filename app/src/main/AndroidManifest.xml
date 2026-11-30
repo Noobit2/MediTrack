@@ -36,6 +36,11 @@
             android:name=".scheduler.ReminderReceiver"
             android:exported="false" />
 
+        <!-- Receives the real result of each SMS send and notifies on failure -->
+        <receiver
+            android:name=".sms.SmsSentReceiver"
+            android:exported="false" />
+
         <!-- Re-registers alarms after reboot, app update, or exact-alarm permission change -->
         <receiver
             android:name=".scheduler.BootReceiver"

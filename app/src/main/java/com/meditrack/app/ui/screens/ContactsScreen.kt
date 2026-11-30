@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.AlertDialog
@@ -73,6 +74,7 @@ fun ContactsScreen(vm: ContactsViewModel = viewModel()) {
 
     // null = closed, EmergencyContact() with id 0 = new, otherwise editing
     var dialogContact by remember { mutableStateOf<EmergencyContact?>(null) }
+    var contactToDelete by remember { mutableStateOf<EmergencyContact?>(null) }
     var confirmEmergency by remember { mutableStateOf(false) }
     var pendingEmergencySend by remember { mutableStateOf(false) }
 
@@ -80,7 +82,7 @@ fun ContactsScreen(vm: ContactsViewModel = viewModel()) {
         vm.sendEmergency { count ->
             Toast.makeText(
                 context,
-                if (count > 0) "Emergency SMS sent to $count contact(s)" else "No SMS sent. Check contacts and signal.",
+                if (count > 0) "Sending SMS to $count contact(s)… you'll get a notification if it fails" else "No SMS sent. Check contacts and SMS permission.",
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -124,6 +126,7 @@ fun ContactsScreen(vm: ContactsViewModel = viewModel()) {
             ContactCard(
                 contact,
                 onClick = { dialogContact = contact },
+                onDelete = { contactToDelete = contact },
                 onCall = {
                     context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:${contact.phone}")))
                 }
@@ -197,6 +200,21 @@ fun ContactsScreen(vm: ContactsViewModel = viewModel()) {
         )
     }
 
+    contactToDelete?.let { contact ->
+        AlertDialog(
+            onDismissRequest = { contactToDelete = null },
+            title = { Text("Delete contact?") },
+            text = { Text("${contact.name} will be removed from your emergency contacts.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    vm.delete(contact)
+                    contactToDelete = null
+                }) { Text("Delete", color = Danger) }
+            },
+            dismissButton = { TextButton(onClick = { contactToDelete = null }) { Text("Cancel") } }
+        )
+    }
+
     if (confirmEmergency) {
         AlertDialog(
             onDismissRequest = { confirmEmergency = false },
@@ -219,7 +237,12 @@ fun ContactsScreen(vm: ContactsViewModel = viewModel()) {
 }
 
 @Composable
-private fun ContactCard(contact: EmergencyContact, onClick: () -> Unit, onCall: () -> Unit) {
+private fun ContactCard(
+    contact: EmergencyContact,
+    onClick: () -> Unit,
+    onDelete: () -> Unit,
+    onCall: () -> Unit
+) {
     val initials = contact.name.split(" ")
         .filter { it.isNotBlank() }
         .take(2)
@@ -247,6 +270,9 @@ private fun ContactCard(contact: EmergencyContact, onClick: () -> Unit, onCall: 
             }
             IconButton(onClick = onCall) {
                 Icon(Icons.Filled.Phone, contentDescription = "Call ${contact.name}", tint = Primary)
+            }
+            IconButton(onClick = onDelete) {
+                Icon(Icons.Filled.Delete, contentDescription = "Delete ${contact.name}", tint = Danger)
             }
         }
     }
