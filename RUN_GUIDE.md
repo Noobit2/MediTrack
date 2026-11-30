@@ -4,8 +4,8 @@
 | Tool | Version | Notes |
 |---|---|---|
 | OpenJDK | 27 | Runs Gradle (the build tool). Temurin or any OpenJDK 27 build works. |
-| Android Studio | Panda 4 (2025.3.4) or newer, Quail recommended | Must support AGP 9.2. |
-| Gradle | 9.8.2 | Downloaded automatically from `gradle-wrapper.properties`. First Gradle with Java 27 support is 9.8. |
+| Android Studio | Panda 4 (2025.3.4) or newer, Quail recommended |Must support AGP 9.4.1.|
+|Gradle | 9.9.1| Downloaded automatically from `gradle-wrapper.properties`. First Gradle with Java 27 support is 9.8. |
 | Android SDK | Platform 36, Build-Tools, Platform-Tools, Emulator | Installed from SDK Manager. |
 | Phone | Android 10 (API 29) or newer | For the real-device run. |
 
@@ -27,11 +27,11 @@ Java 17 bytecode (`compileOptions` in `app/build.gradle.kts`) because Android do
 3. SDK Tools tab: tick **Android SDK Build-Tools**, **Platform-Tools**, **Android Emulator**. Apply.
 
 ## 3. Open the project and use JDK 27
-1. Unzip `MediTrack-JDK27.zip`. File > Open > select the `MediTrack` folder > Trust Project.
+1. Clone the repo (git clone https://github.com/Noobit2/MediTrack.git). File > Open > select the `MediTrack` folder > Trust Project.
 2. Set the Gradle JDK: Settings (Ctrl+Alt+S, or Android Studio > Settings on Mac) >
    Build, Execution, Deployment > Build Tools > Gradle > **Gradle JDK** > Add JDK from disk /
    Download JDK > pick your JDK 27 folder. Apply.
-3. File > Sync Project with Gradle Files. The first sync downloads Gradle 9.8.2 and libraries, so you need internet once.
+3. File > Sync Project with Gradle Files. The first sync downloads Gradle 9.9.1 and libraries, so you need internet once.
 4. Build > Make Project. Wait for "BUILD SUCCESSFUL".
 
 If sync fails because of JDK 27 (errors about jlink, JdkImageTransform, "class file version" or an
